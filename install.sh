@@ -275,6 +275,14 @@ read_pkg_file() {
 }
 
 if [[ $SKIP_DEPS -eq 0 ]]; then
+    if ! $DRY_RUN && ! sudo -v 2>/dev/null; then
+        warn "No sudo access for $USER — skipping package installation and system services (deploying dotfiles only)."
+        SKIP_DEPS=1
+        WITH_SDDM=0
+    fi
+fi
+
+if [[ $SKIP_DEPS -eq 0 ]]; then
     step "Syncing system & matching latest package versions"
     ensure_aur_helper
 
