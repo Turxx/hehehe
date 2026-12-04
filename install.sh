@@ -16,6 +16,7 @@ DRY_RUN=false
 ASSUME_YES=0
 SKIP_DEPS=0
 WITH_APPS=1
+WITH_NIRI=1
 WITH_SDDM=1
 WITH_PLUGINS=1
 DO_UPDATE=0
@@ -46,6 +47,7 @@ Options:
       --copy       Copy dotfiles instead of symlinking
       --dry-run    Show what would be done without modifying files or packages
       --no-apps    Skip optional desktop/dock apps (Zen, Helium, VSCodium, Spotify, Steam, ...)
+      --no-niri    Skip Niri + Noctalia packages and configs
       --no-sddm    Skip SDDM theme sync and enabling sddm.service
       --no-plugins Skip building Hyprland plugins (hypr-dynamic-cursors)
       --skip-deps  Skip package installation, only deploy configs and services
@@ -63,11 +65,12 @@ while [[ $# -gt 0 ]]; do
         --copy)       MODE="copy" ;;
         --dry-run)    DRY_RUN=true ;;
         --no-apps)    WITH_APPS=0 ;;
+        --no-niri)    WITH_NIRI=0 ;;
         --no-sddm)    WITH_SDDM=0 ;;
         --no-plugins) WITH_PLUGINS=0 ;;
         --skip-deps)  SKIP_DEPS=1 ;;
         --check-deps)
-            exec "$DOTFILES_DIR/check-dependencies.sh" $([[ $WITH_APPS -eq 0 ]] && echo "--no-apps")
+            exec "$DOTFILES_DIR/check-dependencies.sh" $([[ $WITH_APPS -eq 0 ]] && echo "--no-apps") $([[ $WITH_NIRI -eq 0 ]] && echo "--no-niri")
             ;;
         --update)     DO_UPDATE=1 ;;
         -h|--help)    usage ;;
@@ -224,6 +227,10 @@ if [[ $SKIP_DEPS -eq 0 ]]; then
         while IFS= read -r p; do [[ -n "$p" ]] && WANTED+=("$p"); done < <(read_pkg_file "$f")
     done
 
+    if [[ $WITH_NIRI -eq 1 ]]; then
+        while IFS= read -r p; do [[ -n "$p" ]] && WANTED+=("$p"); done < <(read_pkg_file "$DEPS_DIR/niri.txt")
+    fi
+
     if [[ $WITH_APPS -eq 1 ]]; then
         while IFS= read -r p; do
             [[ -z "$p" ]] && continue
@@ -334,6 +341,9 @@ deploy_item() {
 # Deploy ~/.config directories and files
 for item in "$DOTFILES_DIR/config/"*; do
     name="$(basename "$item")"
+    if [[ $WITH_NIRI -eq 0 && ( "$name" == "niri" || "$name" == "noctalia" ) ]]; then
+        continue
+    fi
     if [[ "$name" == "systemd" ]]; then
         mkdir -p "$HOME/.config/systemd/user"
         for unit in "$item/user/"*; do

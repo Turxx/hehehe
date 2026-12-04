@@ -1,0 +1,5 @@
+# Niri Scrollable-Tiling Compositor & Noctalia Shell (skip with --no-niri)
+niri
+noctalia
+xwayland-satellite
+niri-focused-booster

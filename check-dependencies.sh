@@ -9,9 +9,11 @@ DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DEPS_DIR="$DOTFILES_DIR/dependencies"
 
 WITH_APPS=1
+WITH_NIRI=1
 for arg in "$@"; do
     case "$arg" in
         --no-apps) WITH_APPS=0 ;;
+        --no-niri) WITH_NIRI=0 ;;
     esac
 done
 
@@ -99,12 +101,16 @@ check_group "Lucid Shell Features" "$DEPS_DIR/lucid-features.txt"
 check_group "Terminals, Shells & CLI Tools" "$DEPS_DIR/terminal-shell.txt"
 check_group "Theming, Icons, Cursors & Fonts" "$DEPS_DIR/theming-fonts.txt"
 
+if [[ $WITH_NIRI -eq 1 ]]; then
+    check_group "Niri Compositor & Noctalia" "$DEPS_DIR/niri.txt"
+fi
+
 if [[ $WITH_APPS -eq 1 ]]; then
     check_group "Desktop & Dock Applications" "$DEPS_DIR/apps.txt"
 fi
 
 echo -e "${BOLD}${CYAN}▸ Core Binaries${NC}"
-for cmd in Hyprland qs matugen awww starship kitty zsh hyprpm; do
+for cmd in Hyprland niri qs matugen awww starship kitty zsh hyprpm; do
     if command -v "$cmd" &>/dev/null; then
         echo -e "  [${GREEN}✔${NC}] $cmd ($(command -v "$cmd"))"
     else
