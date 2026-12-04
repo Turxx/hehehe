@@ -21,3 +21,15 @@ compinit -C
 # Zsh Substring History Search
 bindkey '^[[A' history-substring-search-up
 bindkey '^[[B' history-substring-search-down
+
+# Word navigation & deletion (Ctrl+Left/Right, Ctrl+Backspace/Delete, Home/End)
+autoload -U select-word-style
+select-word-style bash
+bindkey '^[[1;5C' forward-word       # Ctrl+Right
+bindkey '^[[1;5D' backward-word      # Ctrl+Left
+bindkey '^H'      backward-kill-word # Ctrl+Backspace (xterm/foot/alacritty)
+bindkey '^[[127;5u' backward-kill-word # Ctrl+Backspace (kitty CSI u)
+bindkey '^[[3;5~' kill-word          # Ctrl+Delete
+bindkey '^[[3~'   delete-char        # Delete
+bindkey '^[[H'    beginning-of-line  # Home
+bindkey '^[[F'    end-of-line        # End
