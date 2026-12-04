@@ -167,9 +167,9 @@ fi
 if [[ $DO_UPDATE -eq 1 && -d "$DOTFILES_DIR/.git" ]]; then
     step "Updating hehehe repository"
     if $DRY_RUN; then
-        say "  [DRY-RUN] git -C $DOTFILES_DIR pull --ff-only"
+        say "  [DRY-RUN] git -C $DOTFILES_DIR pull --ff-only --autostash"
     else
-        git -C "$DOTFILES_DIR" pull --ff-only || warn "Could not fast-forward pull; continuing with local files."
+        git -C "$DOTFILES_DIR" pull --ff-only --autostash || warn "Could not fast-forward pull; continuing with local files."
     fi
 fi
 
@@ -519,21 +519,31 @@ else
         fi
     done
 
+    mkdir -p "$HOME/.config/systemd/user"
+    systemctl --user enable battery-check.timer updates-check.timer 2>/dev/null || true
     if systemctl --user status &>/dev/null; then
         systemctl --user daemon-reload || true
-        systemctl --user enable --now battery-check.timer updates-check.timer 2>/dev/null || true
+        systemctl --user start battery-check.timer updates-check.timer 2>/dev/null || true
     fi
 fi
 
 # Set default shell to zsh if available
 if command -v zsh &>/dev/null && [[ "${SHELL:-}" != "$(command -v zsh)" ]]; then
     if ! $DRY_RUN; then
-        chsh -s "$(command -v zsh)" "$USER" 2>/dev/null || warn "Run 'chsh -s $(command -v zsh)' to set zsh as your default shell."
+        if [[ $ASSUME_YES -eq 1 ]] && command -v sudo &>/dev/null; then
+            sudo chsh -s "$(command -v zsh)" "$USER" 2>/dev/null || warn "Run 'chsh -s $(command -v zsh)' to set zsh as your default shell."
+        else
+            chsh -s "$(command -v zsh)" "$USER" 2>/dev/null || warn "Run 'chsh -s $(command -v zsh)' to set zsh as your default shell."
+        fi
     fi
 fi
 
+SESSION_HINT="Hyprland"
+[[ $WITH_HYPR -eq 1 && $WITH_NIRI -eq 1 ]] && SESSION_HINT="Hyprland or Niri"
+[[ $WITH_HYPR -eq 0 && $WITH_NIRI -eq 1 ]] && SESSION_HINT="Niri"
+
 step "Setup complete!"
 say "  ${GREEN}✔${NC} Dotfiles deployed via ${BOLD}${MODE}${NC}"
-say "  ${GREEN}✔${NC} Dependencies & Hyprland/Lucid versions synced"
-say "  ${GREEN}✔${NC} Log out and select ${BOLD}Hyprland${NC} in SDDM (or run ${BOLD}Hyprland${NC} from TTY)"
+say "  ${GREEN}✔${NC} Dependencies & desktop versions synced"
+say "  ${GREEN}✔${NC} Log out and select ${BOLD}${SESSION_HINT}${NC} in SDDM (or launch from TTY)"
 say "  ${DIM}Run './check-dependencies.sh' anytime to verify packages and versions.${NC}\n"

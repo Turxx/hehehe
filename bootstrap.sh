@@ -24,4 +24,8 @@ else
 fi
 
 chmod +x "$TARGET_DIR/install.sh" "$TARGET_DIR/check-dependencies.sh"
-exec "$TARGET_DIR/install.sh" --yes "$@"
+if [[ -r /dev/tty ]]; then
+    exec "$TARGET_DIR/install.sh" --yes "$@" </dev/tty
+else
+    exec "$TARGET_DIR/install.sh" --yes "$@"
+fi
