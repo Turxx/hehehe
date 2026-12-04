@@ -357,14 +357,32 @@ for item in "$DOTFILES_DIR/home/"*; do
 done
 shopt -u dotglob
 
-# Copy bundled wallpapers if user has none yet
-if [[ ! -d "$HOME/Pictures/wallpapers" && -d "$HOME/.config/quickshell/wallpapers" ]]; then
+# Deploy ~/.local/share/icons (e.g. lucid-cursors)
+if [[ -d "$DOTFILES_DIR/local/share/icons" ]]; then
+    mkdir -p "$HOME/.local/share/icons"
+    for icon_dir in "$DOTFILES_DIR/local/share/icons/"*; do
+        [[ -e "$icon_dir" ]] && deploy_item "$icon_dir" "$HOME/.local/share/icons/$(basename "$icon_dir")"
+    done
+fi
+
+# Make hardcoded /home/praxx paths portable when installing under a different user
+if [[ "$HOME" != "/home/praxx" ]] && ! $DRY_RUN; then
+    for f in \
+        "$DOTFILES_DIR/config/quickshell/luciddocks/wallpaper.json" \
+        "$DOTFILES_DIR/config/matugen/config.toml" \
+        "$DOTFILES_DIR/config/hypr/colors.conf"; do
+        [[ -f "$f" ]] && sed -i "s|/home/praxx|$HOME|g" "$f"
+    done
+fi
+
+# Copy bundled default wallpaper if user has none yet
+if [[ -d "$DOTFILES_DIR/wallpapers" ]]; then
     if $DRY_RUN; then
-        say "  [DRY-RUN] Copy bundled wallpapers to ~/Pictures/wallpapers"
+        say "  [DRY-RUN] Copy default wallpapers to ~/Pictures/wallpapers"
     else
         mkdir -p "$HOME/Pictures/wallpapers"
-        cp -rn "$HOME/.config/quickshell/wallpapers/"* "$HOME/Pictures/wallpapers/" 2>/dev/null || true
-        say "  [${GREEN}wallpapers${NC}] Copied bundled wallpapers to ~/Pictures/wallpapers"
+        cp -rn "$DOTFILES_DIR/wallpapers/"* "$HOME/Pictures/wallpapers/" 2>/dev/null || true
+        say "  [${GREEN}wallpapers${NC}] Ensured default wallpapers in ~/Pictures/wallpapers"
     fi
 fi
 

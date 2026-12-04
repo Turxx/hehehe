@@ -1,0 +1,112 @@
+{
+ "design": 9,
+ "set": "nimbus",
+ "colours": {
+  "body": "#d4e3ff",
+  "ink": "#0d2639",
+  "error": "#e75032",
+  "a1": "#006cc1",
+  "a2": "#107b3c",
+  "a3": "#534eff",
+  "a4": "#004883",
+  "raised": "#b2dcff",
+  "muted": "#697986",
+  "shadow": "#000000"
+ },
+ "shadow": true,
+ "size": 20,
+ "sizes": [
+  20,
+  24,
+  32,
+  40,
+  48
+ ],
+ "pictures": {
+  "default": "left_ptr",
+  "pointer": "hand2",
+  "text": "xterm",
+  "crosshair": "crosshair",
+  "grab": "hand1",
+  "grabbing": "grabbing",
+  "move": "move",
+  "all-scroll": "move",
+  "copy": "copy",
+  "alias": "dnd-link",
+  "not-allowed": "crossed_circle",
+  "help": "question_arrow",
+  "ew-resize": "sb_h_double_arrow",
+  "ns-resize": "sb_v_double_arrow",
+  "nesw-resize": "fd_double_arrow",
+  "nwse-resize": "bd_double_arrow",
+  "col-resize": "sb_h_double_arrow",
+  "row-resize": "sb_v_double_arrow",
+  "n-resize": "top_side"
+ },
+ "hotspots": {
+  "question_arrow": [
+   0.1641,
+   0.3359
+  ],
+  "dnd-link": [
+   0.3906,
+   0.2539
+  ],
+  "xterm": [
+   0.5,
+   0.5
+  ],
+  "sb_h_double_arrow": [
+   0.5,
+   0.5
+  ],
+  "crossed_circle": [
+   0.5,
+   0.5
+  ],
+  "hand1": [
+   0.5625,
+   0.3086
+  ],
+  "top_side": [
+   0.5,
+   0.0898
+  ],
+  "bd_double_arrow": [
+   0.5,
+   0.5
+  ],
+  "sb_v_double_arrow": [
+   0.5,
+   0.5
+  ],
+  "move": [
+   0.5,
+   0.5
+  ],
+  "copy": [
+   0.2148,
+   0.0664
+  ],
+  "hand2": [
+   0.4453,
+   0.0703
+  ],
+  "grabbing": [
+   0.5,
+   0.2578
+  ],
+  "crosshair": [
+   0.5,
+   0.5
+  ],
+  "left_ptr": [
+   0.2148,
+   0.0664
+  ],
+  "fd_double_arrow": [
+   0.5,
+   0.5
+  ]
+ }
+}
