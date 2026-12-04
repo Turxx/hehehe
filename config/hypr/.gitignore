@@ -1,0 +1,14 @@
+config/custom/*
+!config/custom/.gitkeep
+
+config/defaults/*
+!config/defaults/.gitkeep
+
+# ignore nwg-displays auto-generated configuration files
+monitors.conf
+monitors.lua
+workspaces.conf
+workspaces.lua
+
+# ignore all pycache files
+__pycache__/

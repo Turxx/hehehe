@@ -1,0 +1,50 @@
+{
+  "nextId": 58,
+  "boardFull": true,
+  "laidScale": 0.85,
+  "preset": "",
+  "saved": [],
+  "last": [],
+  "stash": [],
+  "instances": [
+    {
+      "uid": "w56",
+      "type": "lyrics",
+      "variant": "classic",
+      "wx": 1577,
+      "wy": 55,
+      "bw": 323,
+      "bh": 272,
+      "pinned": false,
+      "zoom": 1,
+      "zOrder": 148,
+      "screenName": "",
+      "opts": {
+        "card": true,
+        "outline": true,
+        "lines": "two",
+        "idleFade": true,
+        "tone": "auto"
+      }
+    },
+    {
+      "uid": "w57",
+      "type": "media",
+      "variant": "disc",
+      "wx": 0,
+      "wy": 66,
+      "bw": 220,
+      "bh": 220,
+      "pinned": false,
+      "zoom": 1,
+      "zOrder": 150,
+      "screenName": "",
+      "opts": {
+        "artTint": false,
+        "showProgress": true,
+        "scroll": true,
+        "tone": "surface"
+      }
+    }
+  ]
+}

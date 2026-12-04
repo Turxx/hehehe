@@ -1,0 +1,12 @@
+# Optional Desktop & Dock Applications (skip with --no-apps)
+helium-browser-bin
+zen-browser-bin
+vscodium-bin
+vesktop-bin
+spotify
+gnome-calculator
+proton-vpn-gtk-app
+nautilus
+mpv
+gpu-screen-recorder
+steam

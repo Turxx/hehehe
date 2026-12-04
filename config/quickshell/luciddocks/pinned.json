@@ -1,0 +1,18 @@
+{
+    "pinnedApps": [
+        {
+            "appId": "steam",
+            "appKey": "steam",
+            "command": "/usr/bin/steam",
+            "iconName": "steam",
+            "name": "Steam"
+        },
+        {
+            "appId": "kitty",
+            "appKey": "kitty",
+            "command": "kitty",
+            "iconName": "kitty",
+            "name": "kitty"
+        }
+    ]
+}
