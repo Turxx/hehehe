@@ -16,10 +16,13 @@ DRY_RUN=false
 ASSUME_YES=0
 SKIP_DEPS=0
 WITH_APPS=1
+WITH_HYPR=1
 WITH_NIRI=1
+WITH_WALLPAPERS=1
 WITH_SDDM=1
 WITH_PLUGINS=1
 DO_UPDATE=0
+SELECTED_APPS=()
 
 GREEN='\033[0;32m'
 RED='\033[0;31m'
@@ -46,9 +49,11 @@ Options:
       --symlink    Symlink dotfiles into ~/.config and ~ (default)
       --copy       Copy dotfiles instead of symlinking
       --dry-run    Show what would be done without modifying files or packages
-      --no-apps    Skip optional desktop/dock apps (Zen, Helium, VSCodium, Spotify, Steam, ...)
-      --no-niri    Skip Niri + Noctalia packages and configs
-      --no-sddm    Skip SDDM theme sync and enabling sddm.service
+      --no-apps       Skip optional desktop/dock apps (Zen, Helium, VSCodium, Spotify, Steam, ...)
+      --no-hypr       Skip Hyprland + Lucid packages and configs
+      --no-niri       Skip Niri + Noctalia packages and configs
+      --no-wallpapers Skip copying default wallpapers to ~/Pictures/wallpapers
+      --no-sddm       Skip SDDM theme sync and enabling sddm.service
       --no-plugins Skip building Hyprland plugins (hypr-dynamic-cursors)
       --skip-deps  Skip package installation, only deploy configs and services
       --check-deps Run dependency & version check and exit
@@ -64,9 +69,11 @@ while [[ $# -gt 0 ]]; do
         --symlink)    MODE="symlink" ;;
         --copy)       MODE="copy" ;;
         --dry-run)    DRY_RUN=true ;;
-        --no-apps)    WITH_APPS=0 ;;
-        --no-niri)    WITH_NIRI=0 ;;
-        --no-sddm)    WITH_SDDM=0 ;;
+        --no-apps)       WITH_APPS=0 ;;
+        --no-hypr)       WITH_HYPR=0 ;;
+        --no-niri)       WITH_NIRI=0 ;;
+        --no-wallpapers) WITH_WALLPAPERS=0 ;;
+        --no-sddm)       WITH_SDDM=0 ;;
         --no-plugins) WITH_PLUGINS=0 ;;
         --skip-deps)  SKIP_DEPS=1 ;;
         --check-deps)
@@ -93,6 +100,69 @@ step "Preflight checks"
 [[ -f /etc/arch-release ]] || die "This installer targets Arch Linux / CachyOS."
 command -v pacman &>/dev/null || die "pacman not found."
 [[ $EUID -ne 0 ]] || die "Do not run as root — run as your normal user (sudo is used only when needed)."
+
+# ----------------------------------------------------------- interactive menu
+
+ask_yn() {
+    local prompt="$1" default="${2:-y}" reply
+    local hint="[Y/n]"
+    [[ "$default" == "n" ]] && hint="[y/N]"
+    read -rp "  ${prompt} ${hint}: " reply || true
+    reply="${reply:-$default}"
+    [[ "${reply,,}" == y* ]]
+}
+
+if [[ $ASSUME_YES -eq 0 && -t 0 && -t 1 ]]; then
+    step "Interactive Setup Options"
+
+    say "  ${BOLD}1. Compositor:${NC}"
+    say "     1) Both Hyprland (Lucid) + Niri (Noctalia) ${DIM}[default]${NC}"
+    say "     2) Hyprland (Lucid) only"
+    say "     3) Niri (Noctalia) only"
+    read -rp "  Choose [1-3] (default 1): " comp_choice || true
+    case "${comp_choice:-1}" in
+        2) WITH_HYPR=1; WITH_NIRI=0 ;;
+        3) WITH_HYPR=0; WITH_NIRI=1 ;;
+        *) WITH_HYPR=1; WITH_NIRI=1 ;;
+    esac
+
+    say "\n  ${BOLD}2. Display Manager (Login Screen):${NC}"
+    if ask_yn "Install Lucid SDDM theme & enable sddm.service?" "y"; then
+        WITH_SDDM=1
+    else
+        WITH_SDDM=0
+    fi
+
+    say "\n  ${BOLD}3. Wallpapers:${NC}"
+    if ask_yn "Install default wallpaper to ~/Pictures/wallpapers?" "y"; then
+        WITH_WALLPAPERS=1
+    else
+        WITH_WALLPAPERS=0
+    fi
+
+    if [[ $SKIP_DEPS -eq 0 && -f "$DEPS_DIR/apps.txt" ]]; then
+        say "\n  ${BOLD}4. Optional Apps:${NC}"
+        say "     1) Install all optional apps ${DIM}[default]${NC}"
+        say "     2) Choose specific apps"
+        say "     3) Skip all optional apps"
+        read -rp "  Choose [1-3] (default 1): " apps_choice || true
+        case "${apps_choice:-1}" in
+            2)
+                WITH_APPS=1
+                say "  ${DIM}Select apps to install:${NC}"
+                while IFS= read -r app; do
+                    [[ -z "$app" ]] && continue
+                    if ask_yn "Install ${BOLD}${app}${NC}?" "y"; then
+                        SELECTED_APPS+=("$app")
+                    fi
+                done < <(grep -vE '^\s*(#|$)' "$DEPS_DIR/apps.txt" | awk '{print $1}')
+                [[ ${#SELECTED_APPS[@]} -eq 0 ]] && WITH_APPS=0
+                ;;
+            3) WITH_APPS=0 ;;
+            *) WITH_APPS=1 ;;
+        esac
+    fi
+fi
 
 if [[ $DO_UPDATE -eq 1 && -d "$DOTFILES_DIR/.git" ]]; then
     step "Updating hehehe repository"
@@ -223,7 +293,12 @@ if [[ $SKIP_DEPS -eq 0 ]]; then
 
     step "Resolving dependencies"
     WANTED=()
-    for f in "$DEPS_DIR/core.txt" "$DEPS_DIR/lucid-features.txt" "$DEPS_DIR/terminal-shell.txt" "$DEPS_DIR/theming-fonts.txt"; do
+    if [[ $WITH_HYPR -eq 1 ]]; then
+        for f in "$DEPS_DIR/core.txt" "$DEPS_DIR/lucid-features.txt"; do
+            while IFS= read -r p; do [[ -n "$p" ]] && WANTED+=("$p"); done < <(read_pkg_file "$f")
+        done
+    fi
+    for f in "$DEPS_DIR/terminal-shell.txt" "$DEPS_DIR/theming-fonts.txt"; do
         while IFS= read -r p; do [[ -n "$p" ]] && WANTED+=("$p"); done < <(read_pkg_file "$f")
     done
 
@@ -232,14 +307,20 @@ if [[ $SKIP_DEPS -eq 0 ]]; then
     fi
 
     if [[ $WITH_APPS -eq 1 ]]; then
-        while IFS= read -r p; do
+        app_list=()
+        if [[ ${#SELECTED_APPS[@]} -gt 0 ]]; then
+            app_list=("${SELECTED_APPS[@]}")
+        else
+            while IFS= read -r p; do [[ -n "$p" ]] && app_list+=("$p"); done < <(read_pkg_file "$DEPS_DIR/apps.txt")
+        fi
+        for p in "${app_list[@]}"; do
             [[ -z "$p" ]] && continue
             if [[ "$p" == steam ]] && ! grep -q '^\[multilib\]' /etc/pacman.conf 2>/dev/null; then
                 say "  ${DIM}Skipping steam — [multilib] repo is not enabled in /etc/pacman.conf${NC}"
                 continue
             fi
             WANTED+=("$p")
-        done < <(read_pkg_file "$DEPS_DIR/apps.txt")
+        done
     fi
 
     if [[ " ${WANTED[*]} " == *" steam "* ]]; then
@@ -344,6 +425,9 @@ for item in "$DOTFILES_DIR/config/"*; do
     if [[ $WITH_NIRI -eq 0 && ( "$name" == "niri" || "$name" == "noctalia" ) ]]; then
         continue
     fi
+    if [[ $WITH_HYPR -eq 0 && ( "$name" == "hypr" || "$name" == "quickshell" || "$name" == "lucid" || "$name" == "matugen" ) ]]; then
+        continue
+    fi
     if [[ "$name" == "systemd" ]]; then
         mkdir -p "$HOME/.config/systemd/user"
         for unit in "$item/user/"*; do
@@ -386,7 +470,7 @@ if [[ "$HOME" != "/home/praxx" ]] && ! $DRY_RUN; then
 fi
 
 # Copy bundled default wallpaper if user has none yet
-if [[ -d "$DOTFILES_DIR/wallpapers" ]]; then
+if [[ $WITH_WALLPAPERS -eq 1 && -d "$DOTFILES_DIR/wallpapers" ]]; then
     if $DRY_RUN; then
         say "  [DRY-RUN] Copy default wallpapers to ~/Pictures/wallpapers"
     else
@@ -398,7 +482,7 @@ fi
 
 # --------------------------------------------------------- Hyprland plugins
 
-if [[ $WITH_PLUGINS -eq 1 ]] && command -v hyprpm &>/dev/null; then
+if [[ $WITH_HYPR -eq 1 && $WITH_PLUGINS -eq 1 ]] && command -v hyprpm &>/dev/null; then
     step "Syncing Hyprland plugins (hyprpm)"
     if $DRY_RUN; then
         say "  [DRY-RUN] hyprpm update && ensure hypr-dynamic-cursors"

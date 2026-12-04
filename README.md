@@ -33,9 +33,11 @@ cd ~/hehehe
       --symlink    Symlink dotfiles into ~/.config and ~ (default)
       --copy       Copy dotfiles instead of symlinking
       --dry-run    Preview actions without modifying files or packages
-      --no-apps    Skip optional desktop/dock apps (Zen, Helium, VSCodium, Spotify, Steam, ...)
-      --no-niri    Skip Niri + Noctalia packages and configs
-      --no-sddm    Skip SDDM theme sync and enabling sddm.service
+      --no-apps       Skip optional desktop/dock apps (Zen, Helium, VSCodium, Spotify, Steam, ...)
+      --no-hypr       Skip Hyprland + Lucid packages and configs
+      --no-niri       Skip Niri + Noctalia packages and configs
+      --no-wallpapers Skip copying default wallpapers to ~/Pictures/wallpapers
+      --no-sddm       Skip SDDM theme sync and enabling sddm.service
       --no-plugins Skip building Hyprland plugins (hypr-dynamic-cursors)
       --skip-deps  Skip package installation, only deploy configs and services
       --check-deps Run dependency & version check and exit
