@@ -1,3 +1,6 @@
+local cfg_dir = (os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")) .. "/hypr"
+package.path = cfg_dir .. "/?.lua;" .. cfg_dir .. "/?/init.lua;" .. package.path
+
 ------------------
 ---- MONITORS ----
 ------------------

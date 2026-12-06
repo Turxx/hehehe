@@ -139,8 +139,7 @@ binds {
 
 
     // ─── Modes ───
-    Mod+T                               { toggle-window-floating; }
-    Alt+F                               { minimize-column; }
+    Mod+V                               { toggle-window-floating; }
     Mod+Shift+F                         { fullscreen-window; }
     Mod+W                               { toggle-column-tabbed-display; }
     Mod+Shift+M                               { maximize-window-to-edges; }
