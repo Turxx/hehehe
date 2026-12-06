@@ -37,6 +37,12 @@
       "format": "{name} {arch}"
     },
     {
+      "type": "disk",
+      "key": "{#separator}│  {#keys}󰃭 OS Age ",
+      "folders": "/",
+      "format": "{days} days"
+    },
+    {
       "type": "kernel",
       "key": "{#separator}│  {#keys}󰒋 Kernel ",
       "format": "{release}"
@@ -73,21 +79,9 @@
       "key": "{#separator}│  {#keys}󰆍 Term   "
     },
     {
-      "type": "theme",
-      "key": "{#separator}│  {#keys}󰉼 Theme  "
-    },
-    {
-      "type": "icons",
-      "key": "{#separator}│  {#keys}󰀻 Icons  "
-    },
-    {
-      "type": "cursor",
-      "key": "{#separator}│  {#keys}󰇀 Cursor "
-    },
-    {
       "type": "display",
       "key": "{#separator}│  {#keys}󰹑 Display",
-      "compactType": "original"
+      "format": "{width}x{height} @ {refresh-rate} Hz (supports {preferred-refresh-rate} Hz)"
     },
     {
       "type": "custom",
