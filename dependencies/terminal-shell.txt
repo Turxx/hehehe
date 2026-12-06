@@ -5,7 +5,9 @@ alacritty
 zsh
 zsh-auto-notify
 zsh-autosuggestions-git
+zsh-history-substring-search
 zsh-sudo-git
+zsh-syntax-highlighting
 fzf-tab-git
 fish
 starship
