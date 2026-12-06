@@ -30,8 +30,8 @@ cd ~/hehehe
 ```text
 ./install.sh [OPTIONS]
   -y, --yes        Unattended mode: accept all defaults
-      --symlink    Symlink dotfiles into ~/.config and ~ (default)
-      --copy       Copy dotfiles instead of symlinking
+      --copy          Copy dotfiles into ~/.config and ~ (default)
+      --symlink       Symlink dotfiles instead of copying
       --dry-run    Preview actions without modifying files or packages
       --no-apps       Skip optional desktop/dock apps (Zen, Helium, VSCodium, Spotify, Steam, ...)
       --no-hypr       Skip Hyprland + Lucid packages and configs

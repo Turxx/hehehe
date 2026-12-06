@@ -11,7 +11,7 @@ DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DEPS_DIR="$DOTFILES_DIR/dependencies"
 BACKUP_DIR="$HOME/.config/hehehe-backups/$(date +%Y%m%d-%H%M%S)"
 
-MODE="symlink"      # symlink or copy
+MODE="copy"         # copy (default, safe for Lucid live-reload) or symlink
 DRY_RUN=false
 ASSUME_YES=0
 SKIP_DEPS=0
@@ -46,8 +46,8 @@ Usage: ./install.sh [OPTIONS]
 
 Options:
   -y, --yes        Unattended mode: accept all defaults and auto-confirm
-      --symlink    Symlink dotfiles into ~/.config and ~ (default)
-      --copy       Copy dotfiles instead of symlinking
+      --copy       Copy dotfiles into ~/.config and ~ (default)
+      --symlink    Symlink dotfiles instead of copying
       --dry-run    Show what would be done without modifying files or packages
       --no-apps       Skip optional desktop/dock apps (Zen, Helium, VSCodium, Spotify, Steam, ...)
       --no-hypr       Skip Hyprland + Lucid packages and configs
@@ -538,10 +538,10 @@ fi
 # Set default shell to zsh if available
 if command -v zsh &>/dev/null && [[ "${SHELL:-}" != "$(command -v zsh)" ]]; then
     if ! $DRY_RUN; then
-        if [[ $ASSUME_YES -eq 1 ]] && command -v sudo &>/dev/null; then
-            sudo chsh -s "$(command -v zsh)" "$USER" 2>/dev/null || warn "Run 'chsh -s $(command -v zsh)' to set zsh as your default shell."
+        if sudo -n chsh -s "$(command -v zsh)" "$USER" 2>/dev/null; then
+            say "  [${GREEN}shell${NC}] Default shell set to zsh"
         else
-            chsh -s "$(command -v zsh)" "$USER" 2>/dev/null || warn "Run 'chsh -s $(command -v zsh)' to set zsh as your default shell."
+            warn "Run 'chsh -s $(command -v zsh)' to set zsh as your default shell."
         fi
     fi
 fi
