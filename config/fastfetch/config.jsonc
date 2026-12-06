@@ -10,7 +10,22 @@
     }
   },
   "display": {
-    "separator": "  "
+    "separator": "  ",
+    "bar": {
+      "char": {
+        "elapsed": "■",
+        "total": "-"
+      },
+      "border": {
+        "left": "[ ",
+        "right": " ]"
+      },
+      "color": {
+        "elapsed": "auto",
+        "total": "bright_black"
+      },
+      "width": 10
+    }
   },
   "modules": [
     {
@@ -91,16 +106,19 @@
     },
     {
       "type": "memory",
-      "key": "{#separator}│  {#keys}󰍛 Memory "
+      "key": "{#separator}│  {#keys}󰍛 Memory ",
+      "format": "{used} / {total} {percentage-bar}"
     },
     {
       "type": "disk",
       "key": "{#separator}│  {#keys}󰋊 Disk   ",
-      "folders": "/"
+      "folders": "/",
+      "format": "{size-percentage-bar} {size-used} / {size-total} - {filesystem}"
     },
     {
       "type": "battery",
-      "key": "{#separator}│  {#keys}󰁹 Battery"
+      "key": "{#separator}│  {#keys}󰁹 Battery",
+      "format": "{capacity-bar} [{status}]"
     },
     {
       "type": "colors",
