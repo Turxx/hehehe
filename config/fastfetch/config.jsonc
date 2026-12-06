@@ -81,7 +81,7 @@
     {
       "type": "display",
       "key": "{#separator}│  {#keys}󰹑 Display",
-      "format": "{width}x{height} @ {refresh-rate} Hz (supports {preferred-refresh-rate} Hz)"
+      "format": "{width}x{height} @ {refresh-rate} Hz (preferred {preferred-refresh-rate} Hz)"
     },
     {
       "type": "custom",
