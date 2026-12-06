@@ -95,6 +95,7 @@
     {
       "type": "gpu",
       "key": "{#separator}εїз  {#keys}󰢮 GPU    ",
+      "driverSpecific": true,
       "format": "{name}{?dedicated-total} ({dedicated-total} VRAM){?}"
     },
     {
