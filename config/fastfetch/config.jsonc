@@ -95,7 +95,7 @@
     {
       "type": "gpu",
       "key": "{#separator}εїз  {#keys}󰢮 GPU    ",
-      "format": "{name}"
+      "format": "{name}{?dedicated-total} ({dedicated-total} VRAM){?}"
     },
     {
       "type": "memory",
