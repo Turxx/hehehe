@@ -11,6 +11,9 @@
   },
   "display": {
     "separator": "  ",
+    "percent": {
+      "type": 2
+    },
     "bar": {
       "char": {
         "elapsed": "■",
@@ -19,10 +22,6 @@
       "border": {
         "left": "[ ",
         "right": " ]"
-      },
-      "color": {
-        "elapsed": "auto",
-        "total": "bright_black"
       },
       "width": 10
     }
