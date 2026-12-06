@@ -519,13 +519,15 @@ if $DRY_RUN; then
     say "  [DRY-RUN] Enable NetworkManager, bluetooth, power-profiles-daemon$([[ $WITH_SDDM -eq 1 ]] && echo ', sddm')"
     say "  [DRY-RUN] Enable user timers: battery-check.timer, updates-check.timer"
 else
-    SYS_SERVICES=(NetworkManager bluetooth power-profiles-daemon)
-    [[ $WITH_SDDM -eq 1 ]] && SYS_SERVICES+=(sddm)
-    for svc in "${SYS_SERVICES[@]}"; do
-        if systemctl list-unit-files "${svc}.service" &>/dev/null; then
-            sudo systemctl enable "${svc}.service" 2>/dev/null || true
-        fi
-    done
+    if [[ $SKIP_DEPS -eq 0 ]]; then
+        SYS_SERVICES=(NetworkManager bluetooth power-profiles-daemon)
+        [[ $WITH_SDDM -eq 1 ]] && SYS_SERVICES+=(sddm)
+        for svc in "${SYS_SERVICES[@]}"; do
+            if systemctl list-unit-files "${svc}.service" &>/dev/null; then
+                sudo systemctl enable "${svc}.service" 2>/dev/null || true
+            fi
+        done
+    fi
 
     mkdir -p "$HOME/.config/systemd/user"
     systemctl --user enable battery-check.timer updates-check.timer 2>/dev/null || true
