@@ -296,7 +296,7 @@ if [[ $SKIP_DEPS -eq 0 ]]; then
     if $DRY_RUN; then
         say "  [DRY-RUN] sudo pacman -Syu ${PAC_FLAGS[*]}"
     else
-        sudo pacman -Syu "${PAC_FLAGS[@]}"
+        sudo pacman -Syu "${PAC_FLAGS[@]}" || warn "pacman -Syu had errors — continuing with dependency resolution."
     fi
 
     step "Resolving dependencies"
@@ -355,7 +355,7 @@ if [[ $SKIP_DEPS -eq 0 ]]; then
         step "Installing ${#OFFICIAL_MISSING[@]} official repository package(s)"
         say "  ${OFFICIAL_MISSING[*]}"
         if ! $DRY_RUN; then
-            sudo pacman -S "${PAC_FLAGS[@]}" "${OFFICIAL_MISSING[@]}"
+            sudo pacman -S "${PAC_FLAGS[@]}" "${OFFICIAL_MISSING[@]}" || warn "Some official packages failed to install — continuing."
         fi
     else
         say "  All official repository packages already installed."
@@ -368,7 +368,7 @@ if [[ $SKIP_DEPS -eq 0 ]]; then
             for p in "${AUR_MISSING[@]}"; do
                 aur_prepare "$p"
             done
-            "$AUR" -S "${YAY_FLAGS[@]}" "${AUR_MISSING[@]}"
+            "$AUR" -S "${YAY_FLAGS[@]}" "${AUR_MISSING[@]}" || warn "Some AUR packages failed to install — continuing."
         fi
     else
         say "  All AUR packages already installed."
@@ -377,7 +377,7 @@ if [[ $SKIP_DEPS -eq 0 ]]; then
     if [[ $DO_UPDATE -eq 1 ]]; then
         step "Updating AUR packages to latest"
         if ! $DRY_RUN; then
-            "$AUR" -Sua "${YAY_FLAGS[@]}"
+            "$AUR" -Sua "${YAY_FLAGS[@]}" || warn "AUR update had warnings."
         fi
     fi
 fi
@@ -532,6 +532,20 @@ else
     if systemctl --user status &>/dev/null; then
         systemctl --user daemon-reload || true
         systemctl --user start battery-check.timer updates-check.timer 2>/dev/null || true
+    fi
+fi
+
+# Ensure no legacy hyprland.conf shadows hyprland.lua
+if [[ $WITH_HYPR -eq 1 && -f "$HOME/.config/hypr/hyprland.conf" ]] && ! $DRY_RUN; then
+    mv "$HOME/.config/hypr/hyprland.conf" "$HOME/.config/hypr/hyprland.conf.disabled"
+fi
+
+# Verify Hyprland config parses cleanly
+if [[ $WITH_HYPR -eq 1 ]] && command -v Hyprland &>/dev/null && ! $DRY_RUN; then
+    if Hyprland --verify-config &>/dev/null; then
+        say "  [${GREEN}✔${NC}] Hyprland config verified (config ok)"
+    else
+        warn "Hyprland --verify-config reported issues — run 'Hyprland --verify-config' to inspect."
     fi
 fi
 
