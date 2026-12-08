@@ -111,12 +111,12 @@ format = '[](bold fg:color8)[󰪢 $duration](bold bg:color8 fg:color2)[](b
 #   color2  on primary           color5  on primary          color8  primary
 #   color3  on surface variant   color6  surface dim         color9  primary
 [palettes.colors]
-color1 = '#117CCE'
-color2 = '#033258'
-color3 = '#94d0de'
-color4 = '#0c1c3b'
-color5 = '#033258'
-color6 = '#020614'
-color7 = '#020614'
-color8 = '#117CCE'
-color9 = '#117CCE'
+color1 = '#C149D7'
+color2 = '#4e1958'
+color3 = '#d6c0d8'
+color4 = '#222031'
+color5 = '#4e1958'
+color6 = '#0F0E18'
+color7 = '#0F0E18'
+color8 = '#C149D7'
+color9 = '#C149D7'

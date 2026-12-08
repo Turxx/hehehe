@@ -1,49 +1,123 @@
 {
-  "nextId": 58,
+  "nextId": 130,
   "boardFull": true,
   "laidScale": 0.85,
   "preset": "",
-  "saved": [],
-  "last": [],
-  "stash": [],
-  "instances": [
+  "saved": [
     {
-      "uid": "w56",
-      "type": "lyrics",
-      "variant": "classic",
-      "wx": 1577,
-      "wy": 55,
-      "bw": 323,
-      "bh": 272,
-      "pinned": false,
+      "id": "user-mxcfmgf9",
+      "name": "Layout 1",
+      "refW": 1920,
+      "refH": 1080,
+      "refScale": 0.85,
+      "saved": 1796597263269,
+      "cards": [
+        {
+          "uid": "w56",
+          "type": "lyrics",
+          "variant": "classic",
+          "at": "tr",
+          "x": 1577,
+          "y": 55,
+          "w": 323,
+          "h": 272,
+          "zoom": 1,
+          "stretch": false,
+          "pinned": false,
+          "opts": {
+            "card": false,
+            "outline": true,
+            "lines": "two",
+            "idleFade": true,
+            "tone": "secondary"
+          }
+        }
+      ]
+    }
+  ],
+  "last": [
+    {
+      "uid": "w64",
+      "type": "visualiser",
+      "variant": "bars",
+      "wx": 0,
+      "wy": 940,
+      "bw": 1920,
+      "bh": 140,
+      "pinned": true,
       "zoom": 1,
-      "zOrder": 148,
+      "zOrder": 217,
       "screenName": "",
       "opts": {
-        "card": true,
-        "outline": true,
-        "lines": "two",
+        "density": "wide",
+        "tint": "accent",
+        "frost": true,
+        "rounded": true,
+        "flip": false,
         "idleFade": true,
         "tone": "auto"
       }
-    },
+    }
+  ],
+  "stash": [
     {
-      "uid": "w57",
-      "type": "media",
-      "variant": "disc",
-      "wx": 0,
-      "wy": 66,
-      "bw": 220,
-      "bh": 220,
+      "uid": "w68",
+      "type": "notes",
+      "variant": "sticky",
+      "wx": 40,
+      "wy": 321,
+      "bw": 244,
+      "bh": 244,
       "pinned": false,
       "zoom": 1,
-      "zOrder": 150,
+      "zOrder": 250,
+      "screenName": "",
+      "opts": {
+        "tint": "tertiary",
+        "edited": 0,
+        "text": "",
+        "tone": "auto"
+      }
+    }
+  ],
+  "instances": [
+    {
+      "uid": "w128",
+      "type": "media",
+      "variant": "orbit",
+      "wx": 1643,
+      "wy": 49,
+      "bw": 240,
+      "bh": 240,
+      "pinned": false,
+      "zoom": 1,
+      "zOrder": 285,
       "screenName": "",
       "opts": {
         "artTint": false,
         "showProgress": true,
         "scroll": true,
-        "tone": "surface"
+        "tone": "auto"
+      }
+    },
+    {
+      "uid": "w129",
+      "type": "lyrics",
+      "variant": "classic",
+      "wx": 1597,
+      "wy": 269,
+      "bw": 323,
+      "bh": 272,
+      "pinned": false,
+      "zoom": 1,
+      "zOrder": 286,
+      "screenName": "",
+      "opts": {
+        "card": false,
+        "outline": true,
+        "lines": "two",
+        "idleFade": true,
+        "tone": "auto"
       }
     }
   ]
